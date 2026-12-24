@@ -38,7 +38,60 @@ public final class MainActivity extends Activity {
         setChanged(session, tr("Session","این نشست") + "   " + pair(amount(MonitorService.session[0]),amount(MonitorService.session[1])));
     }
 
+    private TextView pc;
+    private String code="";
+    private boolean polling=false;
+    private long nextPoll;
+    private void computer() {
+        LinearLayout box=panel(content);
+        box.addView(label(tr("Navaa on Windows","نوای ویندوز"),18,ink,true));
+        box.addView(label(tr("USB • Enable Phone link in More and enter the 10-digit code.","اتصال USB • در تب بیشتر ویندوز، اتصال گوشی را فعال و کد ده‌رقمی را وارد کنید."),13,muted,false));
+        pc=label("—",16,ink,true);
+        box.addView(pc);
+        TextView pairButton=action(tr("Connect","اتصال"),true,()->{});
+        pairButton.setOnClickListener(v->{
+            if(!code.isEmpty()){
+                code="";pc.setText("—");pairButton.setText(tr("Connect","اتصال"));return;
+            }
+            EditText field=new EditText(this);
+            field.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+            field.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(10)});
+            new AlertDialog.Builder(this).setTitle(tr("Windows code","کد ویندوز")).setView(field)
+            .setNegativeButton(android.R.string.cancel,null)
+            .setPositiveButton(android.R.string.ok,(dlg,which)->{
+                StringBuilder digits=new StringBuilder();
+                for(char ch:field.getText().toString().toCharArray()){
+                    int n=Character.digit(ch,10);if(n>=0)digits.append(n);
+                }
+                if(digits.length()!=10){pc.setText(tr("Enter 10 digits","۱۰ رقم وارد کنید"));return;}
+                code=digits.toString();nextPoll=0;pairButton.setText(tr("Disconnect","قطع اتصال"));pc.setText("…");pollPC();
+            }).show();
+        });
+        if(!code.isEmpty())pairButton.setText(tr("Disconnect","قطع اتصال"));
+        box.addView(pairButton);
+    }
+    private void pollPC(){
+        if(code.isEmpty()||polling||pc==null||SystemClock.elapsedRealtime()<nextPoll)return;
+        final String key=code;
+        polling=true;nextPoll=SystemClock.elapsedRealtime()+2000;
+        new Thread(()->{
+            org.json.JSONObject result=null;
+            try{result=new org.json.JSONObject(PcLink.read(key));}catch(Exception ignored){}
+            final org.json.JSONObject obj=result;
+            handler.post(()->{
+                polling=false;
+                if(!key.equals(code)||tab!=2||isDestroyed())return;
+                if(obj==null||obj.optJSONArray("today")==null){
+                    pc.setText(tr("Check the code and USB connection","کد و اتصال USB را بررسی کنید"));return;
+                }
+                org.json.JSONArray t=obj.optJSONArray("today");
+                pc.setText(tr("Windows • Live","ویندوز • زنده")+"\n"+pair(speed(obj.optDouble("downloadBps",0)),speed(obj.optDouble("uploadBps",0)))+"\n"+tr("Today","امروز")+"   "+pair(amount(t.optDouble(0)),amount(t.optDouble(1))));
+            });
+        },"Navaa-PC").start();
+    }
+
     private void updateTools() {
+        pollPC();
         long ms = Interval.duration();
         String time = String.format(java.util.Locale.US,"%02d:%02d:%02d", ms/3600000, ms/60000%60, ms/1000%60);
         double seconds = Math.max(0.001, ms/1000.0);
@@ -205,6 +258,7 @@ public final class MainActivity extends Activity {
     }
 
     private void tools() {
+        computer();
         LinearLayout watch = panel(content);
         watch.addView(label(tr("Stopwatch","کرنومتر"),18,ink,true));
         timer = label("",15,muted,false);
