@@ -1,4 +1,26 @@
-# Navaa Link 0.4.0
+# Navaa Link — Internet Speed Meter for Android
+
+**Free, open-source internet speed meter and data usage monitor for Android.** Navaa Link (نوا) displays real-time download and upload speed in an ongoing notification, with a numeric status bar indicator or optional floating speed overlay. Track Wi-Fi and mobile data usage on your phone or tablet using a native Java interface and Rust sampling core.
+
+[Download Android APK](https://github.com/yasin1364/Navaa-Android/releases/tag/v0.4.0) · [All versions and source code](https://github.com/yasin1364/Navaa-Android/releases) · [Windows taskbar speed meter](https://github.com/yasin1364/Navaa)
+
+## Key features
+
+- Live internet speed and network traffic monitor, with selectable download, upload or combined rates.
+- Numeric speed notification and optional floating overlay; visibility depends on Android and device settings.
+- Wi-Fi and mobile data usage tracking, daily and monthly reports, traffic graphs, thresholds and CSV export.
+- Themes, colors, units, English and Persian settings, and optional automatic monitoring after boot.
+- Optional read-only USB/ADB connection to Navaa for Windows to view PC speed and today's usage.
+
+## Download and install Android APK
+
+Open the [0.4.0 release](https://github.com/yasin1364/Navaa-Android/releases/tag/v0.4.0) and choose the APK or APK ZIP. Supports Android 8 or later on ARM64 and x86-64. Open Navaa Link, tap **Start monitoring**, and grant notification permission. The current APK is a pre-release with a separate app ID and signing certificate; it installs alongside 0.3.1. Real-device tests are pending.
+
+## نمایش سرعت اینترنت در گوشی اندروید
+
+نوا لینک برنامه رایگان و متن‌باز نمایش سرعت اینترنت در نوار وضعیت گوشی است. سرعت دانلود و آپلود، مصرف اینترنت سیم‌کارت و وای‌فای، گزارش مصرف دیتا و نمودار لحظه‌ای در دسترس هستند. می‌توانید اعلان سرعت و نمایش شناور را فعال کنید یا برنامه را به‌صورت اختیاری هنگام روشن شدن گوشی اجرا کنید. نمایش عدد در نوار وضعیت به نرم‌افزار گوشی و مجوز اعلان بستگی دارد. برای دانلود فایل APK به [صفحه انتشار نسخه اندروید](https://github.com/yasin1364/Navaa-Android/releases/tag/v0.4.0) بروید. [نسخه ویندوز نوا](https://github.com/yasin1364/Navaa) نیز موجود است.
+
+## Technical documentation and release notes
 
 [Downloads](https://github.com/yasin1364/Navaa-Android/releases) · [Changelog](CHANGELOG.md) · [Checklist](TASKS.md) · [Windows companion](https://github.com/yasin1364/Navaa)
 
