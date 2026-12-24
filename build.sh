@@ -26,7 +26,7 @@ for target in aarch64-linux-android x86_64-linux-android; do
 done
 
 "$ANDROID_TOOLS/aapt2" compile --dir "$source_dir/res" -o "$out/resources.zip"
-"$ANDROID_TOOLS/aapt2" link -I "$ANDROID_JAR" --manifest "$source_dir/AndroidManifest.xml" \
+"$ANDROID_TOOLS/aapt2" link --rename-manifest-package app.navaa.mobile.linked -I "$ANDROID_JAR" --manifest "$source_dir/AndroidManifest.xml" \
     --java "$out/generated" -o "$out/unsigned.apk" "$out/resources.zip"
 
 find "$source_dir/java" "$out/generated" -name '*.java' -print > "$out/sources.txt"
@@ -34,7 +34,7 @@ if [[ -n "${NAVAA_ECJ:-}" ]]; then
     java -jar "$NAVAA_ECJ" -source 8 -target 8 -encoding UTF-8 -proc:none \
         -classpath "$ANDROID_JAR" -d "$out/classes" "@$out/sources.txt"
 else
-    javac -source 8 -target 8 -encoding UTF-8 -bootclasspath "$ANDROID_JAR" \
+    javac --release 8 -encoding UTF-8 -classpath "$ANDROID_JAR" \
         -d "$out/classes" "@$out/sources.txt"
 fi
 rm -f "$out/classes.jar"
@@ -44,12 +44,12 @@ rm -f "$out/classes.jar"
 (cd "$out" && zip -q -0 -r unsigned.apk lib)
 "$ANDROID_TOOLS/zipalign" -P 16 -f 4 "$out/unsigned.apk" "$out/aligned.apk"
 "$ANDROID_TOOLS/apksigner" sign --ks "$NAVAA_KEYSTORE" --ks-key-alias "$NAVAA_KEY_ALIAS" \
-    --ks-pass env:NAVAA_STORE_PASSWORD --out "$out/Navaa-Android-0.3.1.apk" "$out/aligned.apk"
-"$ANDROID_TOOLS/apksigner" verify --verbose "$out/Navaa-Android-0.3.1.apk"
-"$ANDROID_TOOLS/zipalign" -c -P 16 4 "$out/Navaa-Android-0.3.1.apk"
+    --ks-pass env:NAVAA_STORE_PASSWORD --out "$out/Navaa-Android-0.4.0.apk" "$out/aligned.apk"
+"$ANDROID_TOOLS/apksigner" verify --verbose "$out/Navaa-Android-0.4.0.apk"
+"$ANDROID_TOOLS/zipalign" -c -P 16 4 "$out/Navaa-Android-0.4.0.apk"
 
 if [[ -n "${NAVAA_BUNDLETOOL:-}" ]]; then
-    rm -rf "$out/module" "$out/base.zip" "$out/Navaa-Android-0.3.1.aab"
+    rm -rf "$out/module" "$out/base.zip" "$out/Navaa-Android-0.4.0.aab"
     mkdir -p "$out/module"/{manifest,dex}
     "$ANDROID_TOOLS/aapt2" link --proto-format -I "$ANDROID_JAR" \
         --manifest "$source_dir/AndroidManifest.xml" -o "$out/proto.apk" "$out/resources.zip"
@@ -59,6 +59,6 @@ if [[ -n "${NAVAA_BUNDLETOOL:-}" ]]; then
     cp -R "$out/lib" "$out/module/"
     (cd "$out/module" && zip -q -r ../base.zip manifest dex lib res resources.pb)
     java -jar "$NAVAA_BUNDLETOOL" build-bundle --modules="$out/base.zip" \
-        --output="$out/Navaa-Android-0.3.1.aab"
-    java -jar "$NAVAA_BUNDLETOOL" validate --bundle="$out/Navaa-Android-0.3.1.aab"
+        --output="$out/Navaa-Android-0.4.0.aab"
+    java -jar "$NAVAA_BUNDLETOOL" validate --bundle="$out/Navaa-Android-0.4.0.aab"
 fi

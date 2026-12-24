@@ -1,8 +1,12 @@
-# Navaa Android 0.3.1
+# Navaa Link 0.4.0
+
+[Downloads](https://github.com/yasin1364/Navaa-Android/releases) · [Changelog](CHANGELOG.md) · [Checklist](TASKS.md) · [Windows companion](https://github.com/yasin1364/Navaa)
+
+Separate application ID app.navaa.mobile.linked. No migration from 0.3.1. Use only one local monitor. To display Windows speeds and daily usage, authorize USB debugging on a trusted PC with adb on PATH, run Phone-Link.cmd (C), enable USB in Navaa 1.8 Ctrl+4 → More and enter the temporary ten-digit code under Tools. Disconnect on both sides and use D to remove the forwarding rule. No signing key is included.
 
 Navaa displays download and upload rates in its dashboard and in an ongoing Android notification. Tap **Start monitoring** and allow notifications. The graph shows the latest 60 samples. The Reports tab shows the current day and month and exports recorded daily totals to CSV. Settings include language, theme, color, direction order, units and optional startup after reboot.
 
-Android 8.0 or later on ARM64 or x86-64. The Android screens use native Java views. The Rust sampling function is adapted from Navaa for Windows and called through JNI. All reports stay on the device until you export them. The app does not request internet access.
+Android 8.0 or later on ARM64 or x86-64. The Android screens use native Java views. The Rust sampling function is adapted from Navaa for Windows and called through JNI. All reports stay on the device until you export them. The INTERNET permission allows read-only polling of 127.0.0.1:18762 via adb reverse while Tools is visible.
 
 Reports cover periods when its foreground service is running. Android device-wide counters can include LAN traffic. Android versions, notification permissions, manufacturer settings and force-stop affect notification visibility and restart behavior. This build has passed its host unit test and Android package checks. On-device installation, notification behavior and reboot have yet to be verified.
 
